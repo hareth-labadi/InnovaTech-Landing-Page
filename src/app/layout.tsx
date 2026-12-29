@@ -1,23 +1,22 @@
 import "./globals.css"
 import type { Metadata } from "next"
-import type React from "react"
+import { Inter, Plus_Jakarta_Sans, Raleway } from "next/font/google"
+import type { ReactNode } from "react"
+import { site } from "@/data/site"
+
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter" })
+const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-jakarta" })
+const raleway = Raleway({ subsets: ["latin"], variable: "--font-raleway" })
 
 export const metadata: Metadata = {
-  title: "InnovTech - Innovative Tech Solutions",
-  description: "Elevate your business and drive the future with our innovative tech solutions.",
+  title: site.title,
+  description: site.description,
 }
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode
-}) {
+export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className="dark">
-      <body suppressHydrationWarning className="min-h-screen bg-background font-sans antialiased">
-        {children}
-      </body>
+    <html lang="en" className={`${inter.variable} ${jakarta.variable} ${raleway.variable}`}>
+      <body className="bg-ink font-sans text-white antialiased">{children}</body>
     </html>
   )
 }
-
